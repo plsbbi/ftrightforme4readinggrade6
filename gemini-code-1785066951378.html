@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Reading Practice Q31-Q40 - Ms Lê Hằng English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-pink: #FF80AB;
+      --pastel-pink-bg: #FFF0F5;
+      --accent-yellow: #FDCB6E;
+      --correct-green: #00D26A;
+      --wrong-red: #FF4757;
+      --purple-accent: #8854C0;
+      --card-bg: #FFFFFF;
+      --text-color: #2D3436;
+      --border-color: #F8BBD0;
+      --highlight-yellow: #FFF59D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #FFB6C1;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 128, 171, 0.4) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(253, 203, 110, 0.4) 0%, transparent 40%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ctext x='10' y='30' font-size='20'%3E🌸%3C/text%3E%3Ctext x='70' y='60' font-size='22'%3E✨%3C/text%3E%3Ctext x='30' y='90' font-size='20'%3E🧧%3C/text%3E%3Ctext x='80' y='110' font-size='18'%3E🏖️%3C/text%3E%3C/svg%3E");
+      animation: gradientBG 15s ease infinite alternate;
+      color: var(--text-color);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* HEADER BAR */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--primary-pink);
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      z-index: 100;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--purple-accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFF;
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 2px solid var(--primary-pink);
+      box-shadow: 0 3px 0 var(--primary-pink);
+    }
+
+    .timer-display {
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--wrong-red);
+      min-width: 55px;
+    }
+
+    .btn-timer {
+      background: var(--purple-accent);
+      color: white;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #5e35b1;
+      transition: all 0.2s ease;
+    }
+
+    .btn-timer:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #5e35b1;
+    }
+
+    /* NAV TABS & PROGRESS BAR */
+    .nav-tabs-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 6px 20px;
+      gap: 10px;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: #FFF;
+      border: 2px solid #E0E0E0;
+      padding: 8px 14px;
+      border-radius: 15px;
+      font-weight: 800;
+      font-size: 13px;
+      color: #555;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #CCC;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-pink);
+      color: white;
+      border-color: #FF4081;
+      box-shadow: 0 3px 0 #C2185B;
+    }
+
+    .progress-box {
+      flex: 1;
+      max-width: 280px;
+      background: #E0E0E0;
+      height: 18px;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid #FFF;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-yellow), var(--correct-green));
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .progress-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 11px;
+      font-weight: 800;
+      color: #333;
+    }
+
+    /* MAIN CONTAINER SPLIT SCREEN */
+    .main-container {
+      display: flex;
+      flex: 1;
+      height: calc(100vh - 105px);
+      padding: 12px;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .split-panel {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      border: 3px solid var(--border-color);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      overflow-y: auto;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* LEFT PANEL: READING PASSAGES */
+    .section-header-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--purple-accent);
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px dashed var(--primary-pink);
+    }
+
+    .paragraph-card {
+      background: #FFF;
+      border: 2px solid #F8BBD0;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 10px rgba(255, 128, 171, 0.08);
+      position: relative;
+      line-height: 1.7;
+      font-size: 14.5px;
+      transition: border-color 0.3s;
+    }
+
+    .paragraph-card.highlight-target {
+      animation: pulseHighlight 2s ease infinite;
+      border-color: #FF4081;
+    }
+
+    @keyframes pulseHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(255, 64, 129, 0.5); }
+      70% { box-shadow: 0 0 0 12px rgba(255, 64, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 64, 129, 0); }
+    }
+
+    .btn-toggle-trans {
+      background: #FFF3E0;
+      color: #E65100;
+      border: 1.5px solid #FFE0B2;
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+
+    .btn-toggle-trans:hover {
+      background: #FFE0B2;
+    }
+
+    .translation-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: #FFFDE7;
+      border-left: 4px solid var(--accent-yellow);
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    .pastel-highlight {
+      background-color: var(--highlight-yellow);
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    /* GLOSSARY TABLE */
+    .glossary-section {
+      margin-top: 25px;
+      background: #FFF;
+      border-radius: 16px;
+      border: 2px solid var(--primary-pink);
+      padding: 16px;
+    }
+
+    .glossary-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--purple-accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .glossary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .glossary-table th, .glossary-table td {
+      border: 1px solid #F8BBD0;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .glossary-table th {
+      background: #FCE4EC;
+      color: var(--purple-accent);
+      font-weight: 800;
+    }
+
+    .glossary-table tr:nth-child(even) {
+      background: #FFF8FA;
+    }
+
+    /* RIGHT PANEL: EXERCISES */
+    .question-card {
+      background: #FFF;
+      border: 2px solid #E0E0E0;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      transition: all 0.2s ease;
+    }
+
+    .question-card:hover {
+      border-color: var(--primary-pink);
+    }
+
+    .q-number {
+      display: inline-block;
+      background: var(--purple-accent);
+      color: white;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #2D3436;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    /* MCQ OPTIONS */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-btn {
+      background: #FFF;
+      border: 2px solid #E0E0E0;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #444;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #E0E0E0;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .option-btn:hover {
+      transform: scale(1.01);
+      border-color: var(--primary-pink);
+    }
+
+    .option-btn.correct {
+      background: var(--correct-green) !important;
+      color: white !important;
+      border-color: #00B0FF !important;
+      box-shadow: 0 3px 0 #008744 !important;
+    }
+
+    .option-btn.wrong {
+      background: var(--wrong-red) !important;
+      color: white !important;
+      border-color: #D63031 !important;
+      box-shadow: 0 3px 0 #D63031 !important;
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    /* EXPLANATION CARD */
+    .explanation-card {
+      display: none;
+      margin-top: 14px;
+      background: #F0F4C3;
+      border: 2px solid #C0CA33;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .exp-title {
+      font-weight: 900;
+      color: #2E7D32;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-locate {
+      background: #FFF;
+      border: 1.5px solid #2E7D32;
+      color: #2E7D32;
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 0 #A5D6A7;
+    }
+
+    .btn-locate:hover {
+      background: #E8F5E9;
+    }
+
+    .exp-item {
+      margin-bottom: 6px;
+    }
+
+    .exp-item strong {
+      color: #1B5E20;
+    }
+
+    /* SUBMIT & SCORE OVERLAY */
+    .submit-bar {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .btn-submit-all {
+      background: linear-gradient(135deg, #FF4081, #8854C0);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-size: 17px;
+      font-weight: 900;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #6A1B9A;
+      transition: all 0.2s;
+    }
+
+    .btn-submit-all:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #6A1B9A;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .score-modal {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      max-width: 450px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border: 4px solid var(--primary-pink);
+      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .score-badge {
+      font-size: 46px;
+      font-weight: 900;
+      color: var(--purple-accent);
+      margin: 15px 0;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @media (max-width: 850px) {
+      .main-container {
+        flex-direction: column;
+        overflow-y: auto;
+      }
+      body {
+        overflow: auto;
+      }
+      .split-panel {
+        height: auto;
+        max-height: 500px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- TOP CONTROL HEADER -->
+  <header>
+    <div class="brand-title">
+      <span>👩‍🏫</span>
+      <span>Giáo viên tạo: Ms Lê Hằng English</span>
+    </div>
+
+    <div class="timer-container">
+      <span>⏱️</span>
+      <div class="timer-display" id="timer-display">20:00</div>
+      <button class="btn-timer" id="btn-timer-toggle" onclick="toggleTimer()">BẮT ĐẦU TÍNH GIỜ LÀM BÀI</button>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS & PROGRESS -->
+  <div class="nav-tabs-bar">
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="switchTab(0)">Bài đọc 1: Tết Âm Lịch (Q31-Q36) 🧧</button>
+      <button class="tab-btn" onclick="switchTab(1)">Bài đọc 2: Du lịch Nha Trang (Q37-Q40) 🏖️</button>
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-fill" id="progress-fill"></div>
+      <div class="progress-text" id="progress-text">Tiến độ: 0%</div>
+    </div>
+  </div>
+
+  <!-- MAIN SPLIT SCREEN INTERFACE -->
+  <div class="main-container">
+    <!-- LEFT PANEL: READING PASSAGES -->
+    <div class="split-panel" id="passage-container"></div>
+
+    <!-- RIGHT PANEL: EXERCISES -->
+    <div class="split-panel" id="exercise-container"></div>
+  </div>
+
+  <!-- SCORE SUMMARY MODAL -->
+  <div class="modal-overlay" id="score-modal">
+    <div class="score-modal">
+      <h2 style="color: var(--purple-accent); font-weight: 900;">🎉 KẾT QUẢ BÀI THI 🎉</h2>
+      <p style="color: #666; margin-top: 5px;">Bạn đã hoàn thành xong bài thi trắc nghiệm!</p>
+      
+      <div class="score-badge" id="modal-score">0 / 0</div>
+      <p id="modal-feedback" style="font-size: 15px; font-weight: 700; color: #333; margin-bottom: 20px;"></p>
+      
+      <button class="btn-submit-all" onclick="closeModal()">ĐÓNG VÀ XEM ĐÁP ÁN</button>
+    </div>
+  </div>
+
+  <script>
+    // WEB AUDIO SYNTHESIZER
+    function playAudio(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (type === 'correct') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(1046.50, ctx.currentTime + 0.3);
+          gain.gain.setValueAtTime(0.3, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.3);
+        } else if (type === 'wrong') {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.setValueAtTime(180, now + 0.15);
+          osc.frequency.setValueAtTime(120, now + 0.3);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        }
+      } catch(e) {}
+    }
+
+    // CONFETTI ANIMATION
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      
+      const particles = [];
+      const colors = ['#FF4081', '#FDCB6E', '#00D26A', '#8854C0', '#00B0FF'];
+      for(let i=0; i<80; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 3 + 2,
+          speedX: Math.random() * 2 - 1,
+          rot: Math.random() * 360,
+          rotSpeed: Math.random() * 6 - 3
+        });
+      }
+
+      let startTime = Date.now();
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rot += p.rotSpeed;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI)/180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+          ctx.restore();
+        });
+
+        if(Date.now() - startTime < 2000) {
+          requestAnimationFrame(render);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      render();
+    }
+
+    // COMPLETE DATA INTEGRATION
+    const testData = [
+      // TAB 0: QUESTIONS 31 - 36
+      {
+        id: 1,
+        title: "BÀI ĐỌC 1: TẾT NGUYÊN ĐÁN CỦA JIAN (Q31-Q36) 🧧",
+        paragraphs: [
+          {
+            id: "p_cny_1",
+            title: "Email from Jian to Sammy",
+            text: "Hi Sammy!\nThanks for your email. We’re celebrating Chinese New Year at the moment. We celebrate it in the first month of spring. It’s a very important festival for Chinese people. Before the celebrations, we clean our house. This is a tradition – we wipe away all the bad things. On New Year’s Eve, we have a special meal with our family. We eat traditional food and watch fireworks at midnight. We also wear red clothes. Red means fire, so we believe that our red clothes help chase away bad spirits.\nWhen we wake up on New Year’s Day, we always find red envelopes in our beds. There is money in them – they’re presents from our parents and grandparents. We watch dragon dances, too. They’re my favorite part of the festival. I love Chinese New Year, because I like all the traditions and I like being with my family.\nWrite to me about one of your festivals.\nTake care.\nJian",
+            translation: "Chào Sammy!\nCảm ơn email của cậu nhé. Hiện tại tớ và gia đình đang đón Tết Nguyên Đán. Chúng tớ ăn mừng lễ hội này vào tháng đầu tiên của mùa xuân. Đây là một lễ hội rất quan trọng đối với người Trung Quốc. Trước khi bắt đầu các hoạt động ăn mừng, chúng tớ dọn dẹp nhà cửa. Đây là một truyền thống – tụi tớ quét sạch mọi điều xui xẻo đi. Vào đêm Giao thừa, gia đình tớ cùng nhau ăn một bữa ăn đặc biệt. Tụi tớ ăn các món ăn truyền thống và ngắm pháo hoa vào lúc nửa đêm. Tụi tớ cũng mặc quần áo màu đỏ. Màu đỏ tượng trưng cho lửa, vì vậy tụi tớ tin rằng trang phục màu đỏ sẽ giúp xua đuổi tà ma.\nKhi thức dậy vào ngày Mùng Một Tết, tụi tớ luôn tìm thấy những bao lì xì đỏ ở trên giường. Bên trong có tiền – đó là quà tặng từ bố mẹ và ông bà. Tụi tớ còn xem múa rồng nữa. Đó là phần tớ thích nhất trong lễ hội. Tớ rất yêu Tết Nguyên Đán, vì tớ thích tất cả các truyền thống và thích được ở bên gia đình mình.\nHãy viết thư kể cho tớ nghe về một lễ hội ở chỗ cậu nhé.\nBảo trọng.\nJian"
+          }
+        ],
+        glossary: [
+          { word: "Tradition", pos: "n", meaning: "Truyền thống, phong tục", synonym: "custom / convention" },
+          { word: "Bad spirits", pos: "n phr", meaning: "Linh hồn xấu, tà ma", synonym: "evil spirits / ghosts" },
+          { word: "Envelope", pos: "n", meaning: "Bao thư, phong bì (bao lì xì)", synonym: "pouch / wrapper" },
+          { word: "Chase away", pos: "phr v", meaning: "Xua đuổi, xua tan", synonym: "drive away / repel" },
+          { word: "Celebration", pos: "n", meaning: "Lễ kỷ niệm, sự ăn mừng", synonym: "festival / merrymaking" }
+        ],
+        questions: [
+          {
+            id: "q31",
+            type: "mcq",
+            text: "Question 31. When do Chinese people celebrate Chinese New Year?",
+            options: [
+              "A. At the moment",
+              "B. In the first month of spring",
+              "C. In the first spring",
+              "D. On New Year’s Eve"
+            ],
+            correct: 1,
+            paragraphId: "p_cny_1",
+            explanation: {
+              ans: "B. In the first month of spring",
+              quote: "We celebrate it in the first month of spring.",
+              trans: "Chúng tớ ăn mừng lễ hội này vào tháng đầu tiên của mùa xuân.",
+              synonyms: "• in the first month of spring = thời gian đón Tết"
+            }
+          },
+          {
+            id: "q32",
+            type: "mcq",
+            text: "Question 32. What do people often do before the celebrations?",
+            options: [
+              "A. wear red clothes",
+              "B. eat traditional food",
+              "C. have special meals",
+              "D. clean their houses"
+            ],
+            correct: 3,
+            paragraphId: "p_cny_1",
+            explanation: {
+              ans: "D. clean their houses",
+              quote: "Before the celebrations, we clean our house.",
+              trans: "Trước khi bắt đầu các hoạt động ăn mừng, chúng tớ dọn dẹp nhà cửa.",
+              synonyms: "• before the celebrations = clean our house"
+            }
+          },
+          {
+            id: "q33",
+            type: "mcq",
+            text: "Question 33. What is the meaning of the color ‘red’?",
+            options: [
+              "A. fire",
+              "B. bad spirits",
+              "C. New Year",
+              "D. fireworks"
+            ],
+            correct: 0,
+            paragraphId: "p_cny_1",
+            explanation: {
+              ans: "A. fire",
+              quote: "Red means fire, so we believe that our red clothes help chase away bad spirits.",
+              trans: "Màu đỏ tượng trưng cho lửa...",
+              synonyms: "• Red means fire = ý nghĩa màu đỏ là ngọn lửa"
+            }
+          },
+          {
+            id: "q34",
+            type: "mcq",
+            text: "Question 34. On New Year’s Day, Jian usually ________.",
+            options: [
+              "A. gets presents from her friends",
+              "B. wipes away bad things",
+              "C. gets red envelopes with money inside",
+              "D. gives presents to her parents"
+            ],
+            correct: 2,
+            paragraphId: "p_cny_1",
+            explanation: {
+              ans: "C. gets red envelopes with money inside",
+              quote: "When we wake up on New Year’s Day, we always find red envelopes in our beds. There is money in them...",
+              trans: "Khi thức dậy vào ngày Mùng Một Tết, tụi tớ luôn tìm thấy những bao lì xì đỏ ở trên giường. Bên trong có tiền...",
+              synonyms: "• find red envelopes with money = gets red envelopes with money inside"
+            }
+          },
+          {
+            id: "q35",
+            type: "mcq",
+            text: "Question 35. What is the OPPOSITE of 'bad' as used in the passage?",
+            options: [
+              "A. terrible",
+              "B. good",
+              "C. sad",
+              "D. friendly"
+            ],
+            correct: 1,
+            paragraphId: "p_cny_1",
+            explanation: {
+              ans: "B. good",
+              quote: "...we wipe away all the bad things.",
+              trans: "...quét sạch mọi điều xui xẻo/tồi tệ đi.",
+              synonyms: "• bad (tồi tệ, xấu) >< good (tốt đẹp)"
+            }
+          },
+          {
+            id: "q36",
+            type: "mcq",
+            text: "Question 36. What is the CLOSEST meaning of 'presents' as used in the passage?",
+            options: [
+              "A. gifts",
+              "B. flowers",
+              "C. coins",
+              "D. clothes"
+            ],
+            correct: 0,
+            paragraphId: "p_cny_1",
+            explanation: {
+              ans: "A. gifts",
+              quote: "...they’re presents from our parents and grandparents.",
+              trans: "...đó là những món quà từ bố mẹ và ông bà.",
+              synonyms: "• presents = gifts (quà tặng)"
+            }
+          }
+        ]
+      },
+
+      // TAB 1: QUESTIONS 37 - 40
+      {
+        id: 2,
+        title: "BÀI ĐỌC 2: DU LỊCH THÀNH PHỐ BIỂN NHA TRANG (Q37-Q40) 🏖️",
+        paragraphs: [
+          {
+            id: "p_nhatrang_1",
+            title: "Passage: Nha Trang Tourism",
+            text: "Nha Trang is one of the most important tourist hubs of Vietnam, thanks to its beautiful beaches (37) _____ and the clear ocean water with mild temperature all year round. There are several resorts such as Vinpearl, Diamond Bay and Ana Mandara and amusement and water parks, in the city and on islands off the coast. (38) _____ of Nha Trang is Tran Phu Street along the seaside, sometimes referred to as the Pacific Coast Highway of Vietnam.\n\nLying off Nha Trang is (39) _____, with a major resort operated by the Vinpearl Group. The Vinpearl Cable Car, a gondola lift system, links the mainland to the five-star resort and (40) _____.",
+            translation: "Nha Trang là một trong những trung tâm du lịch quan trọng nhất của Việt Nam, nhờ có những bãi biển đẹp (37) với bờ cát mịn và sạch cùng làn nước biển trong xanh có nhiệt độ ôn hòa quanh năm. Có một số khu nghỉ dưỡng như Vinpearl, Diamond Bay và Ana Mandara cùng các công viên giải trí và công viên nước ở trong thành phố và trên các đảo ngoài khơi. (38) Con đường có lẽ là đẹp nhất của Nha Trang là đường Trần Phú nằm dọc bờ biển, đôi khi được coi là Xa lộ Bờ biển Thái Bình Dương của Việt Nam.\n\nNằm ngoài khơi Nha Trang là (39) Đảo Hòn Tre (Đảo Tre), với một khu nghỉ dưỡng lớn do Tập đoàn Vinpearl vận hành. Cáp treo Vinpearl, một hệ thống cáp treo gondola, nối liền đất liền với khu nghỉ dưỡng 5 sao và (40) công viên giải trí trên đảo Hòn Tre."
+          }
+        ],
+        glossary: [
+          { word: "Tourist hub", pos: "n phr", meaning: "Trung tâm du lịch", synonym: "tourism center / popular destination" },
+          { word: "Amusement park", pos: "n phr", meaning: "Công viên giải trí", synonym: "theme park" },
+          { word: "Gondola lift", pos: "n phr", meaning: "Hệ thống cáp treo", synonym: "cable car system" },
+          { word: "Off the coast", pos: "prep phr", meaning: "Ngoài khơi bờ biển", synonym: "offshore / in the sea" },
+          { word: "Mainland", pos: "n", meaning: "Đất liền", synonym: "continental land / interior" }
+        ],
+        questions: [
+          {
+            id: "q37",
+            type: "mcq",
+            text: "Question 37. Choose the phrase that best fits blank (37)",
+            options: [
+              "A. theme park on Hon Tre Island.",
+              "B. The possibly most beautiful street",
+              "C. the Hon Tre Island (Bamboo Island)",
+              "D. with fine and clean sand"
+            ],
+            correct: 3,
+            paragraphId: "p_nhatrang_1",
+            explanation: {
+              ans: "D. with fine and clean sand",
+              quote: "...thanks to its beautiful beaches (37) with fine and clean sand and the clear ocean water...",
+              trans: "...nhờ những bãi biển đẹp với bờ cát mịn và sạch cùng làn nước biển trong xanh...",
+              synonyms: "• Bổ nghĩa trực tiếp cho cụm danh từ 'beautiful beaches' (bãi biển đẹp)."
+            }
+          },
+          {
+            id: "q38",
+            type: "mcq",
+            text: "Question 38. Choose the phrase that best fits blank (38)",
+            options: [
+              "A. theme park on Hon Tre Island.",
+              "B. The possibly most beautiful street",
+              "C. the Hon Tre Island (Bamboo Island)",
+              "D. with fine and clean sand"
+            ],
+            correct: 1,
+            paragraphId: "p_nhatrang_1",
+            explanation: {
+              ans: "B. The possibly most beautiful street",
+              quote: "(38) The possibly most beautiful street of Nha Trang is Tran Phu Street along the seaside...",
+              trans: "Con đường có lẽ là đẹp nhất của Nha Trang là đường Trần Phú nằm dọc bờ biển...",
+              synonyms: "• Đứng đầu câu làm chủ ngữ chỉ đường Trần Phú ('Tran Phu Street')."
+            }
+          },
+          {
+            id: "q39",
+            type: "mcq",
+            text: "Question 39. Choose the phrase that best fits blank (39)",
+            options: [
+              "A. theme park on Hon Tre Island.",
+              "B. The possibly most beautiful street",
+              "C. the Hon Tre Island (Bamboo Island)",
+              "D. with fine and clean sand"
+            ],
+            correct: 2,
+            paragraphId: "p_nhatrang_1",
+            explanation: {
+              ans: "C. the Hon Tre Island (Bamboo Island)",
+              quote: "Lying off Nha Trang is (39) the Hon Tre Island (Bamboo Island), with a major resort...",
+              trans: "Nằm ngoài khơi Nha Trang là đảo Hòn Tre (Đảo Tre), với một khu nghỉ dưỡng lớn...",
+              synonyms: "• Đứng sau động từ đảo ngữ 'is' chỉ vị trí địa lý của hòn đảo."
+            }
+          },
+          {
+            id: "q40",
+            type: "mcq",
+            text: "Question 40. Choose the phrase that best fits blank (40)",
+            options: [
+              "A. theme park on Hon Tre Island.",
+              "B. The possibly most beautiful street",
+              "C. the Hon Tre Island (Bamboo Island)",
+              "D. with fine and clean sand"
+            ],
+            correct: 0,
+            paragraphId: "p_nhatrang_1",
+            explanation: {
+              ans: "A. theme park on Hon Tre Island.",
+              quote: "...links the mainland to the five-star resort and (40) theme park on Hon Tre Island.",
+              trans: "...nối liền đất liền với khu nghỉ dưỡng 5 sao và công viên giải trí trên đảo Hòn Tre.",
+              synonyms: "• Đứng sau liên từ 'and' song song với 'five-star resort'."
+            }
+          }
+        ]
+      }
+    ];
+
+    let currentTab = 0;
+    let timerInterval = null;
+    let timerSeconds = 1200; // 20:00
+    let timerRunning = false;
+    let userAnswers = {};
+
+    window.onload = function() {
+      renderCurrentTab();
+      setupHighlightEngine();
+    };
+
+    function renderCurrentTab() {
+      const data = testData[currentTab];
+
+      // LEFT PANEL (Passages)
+      let pHTML = `<h2 class="section-header-title">${data.title}</h2>`;
+      data.paragraphs.forEach(p => {
+        pHTML += `
+          <div class="paragraph-card" id="para-${p.id}">
+            <h3 style="color: var(--purple-accent); font-size: 15px; margin-bottom: 6px;">${p.title}</h3>
+            <div class="passage-text" style="white-space: pre-line;">${p.text}</div>
+            <button class="btn-toggle-trans" onclick="toggleTranslation('${p.id}')">
+              <span>🌟</span> BẢN DỊCH ĐẦY ĐỦ
+            </button>
+            <div class="translation-box" id="trans-${p.id}" style="white-space: pre-line;">${p.translation}</div>
+          </div>
+        `;
+      });
+
+      // Glossary Table
+      pHTML += `
+        <div class="glossary-section">
+          <div class="glossary-title">📚 BẢNG TỪ VỰNG ACADEMIC (B2-C2)</div>
+          <table class="glossary-table">
+            <thead>
+              <tr>
+                <th>Từ vựng</th>
+                <th>Loại từ</th>
+                <th>Nghĩa tiếng Việt</th>
+                <th>Từ đồng nghĩa / Ngữ cảnh</th>
+              </tr>
+            </thead>
+            <tbody>
+      `;
+      data.glossary.forEach(g => {
+        pHTML += `
+          <tr>
+            <td><strong>${g.word}</strong></td>
+            <td><em>${g.pos}</em></td>
+            <td>${g.meaning}</td>
+            <td><code>${g.synonym}</code></td>
+          </tr>
+        `;
+      });
+      pHTML += `</tbody></table></div>`;
+      document.getElementById('passage-container').innerHTML = pHTML;
+
+      // RIGHT PANEL (Exercises)
+      let qHTML = '';
+      data.questions.forEach((q, idx) => {
+        qHTML += `<div class="question-card" id="card-${q.id}">`;
+        qHTML += `<div class="q-number">${q.text.split('.')[0]}</div>`;
+        qHTML += `<div class="q-text">${q.text}</div>`;
+
+        if (q.type === 'mcq') {
+          qHTML += `<div class="options-grid">`;
+          q.options.forEach((opt, oIdx) => {
+            qHTML += `
+              <button class="option-btn" id="opt-${q.id}-${oIdx}" onclick="checkMCQ('${q.id}', ${oIdx}, ${q.correct})">
+                <span>${opt}</span>
+              </button>
+            `;
+          });
+          qHTML += `</div>`;
+        }
+
+        // Detailed Explanation Card
+        qHTML += `
+          <div class="explanation-card" id="exp-${q.id}">
+            <div class="exp-title">
+              <span>💡 PHẦN GIẢI THÍCH CHI TIẾT</span>
+              <button class="btn-locate" onclick="locateEvidence('${q.paragraphId}')">
+                🖱️ 📍 Vị trí dẫn chứng
+              </button>
+            </div>
+            <div class="exp-item"><strong>1. ĐÁP ÁN:</strong> ${q.explanation.ans}</div>
+            <div class="exp-item"><strong>2. ĐOẠN CHỨA ĐÁP ÁN:</strong> "${q.explanation.quote}"</div>
+            <div class="exp-item"><strong>3. DỊCH NGHĨA:</strong> ${q.explanation.trans}</div>
+            <div class="exp-item"><strong>4. TỪ ĐỒNG NGHĨA / PHÂN TÍCH:</strong><br><span style="white-space: pre-line;">${q.explanation.synonyms}</span></div>
+          </div>
+        `;
+
+        qHTML += `</div>`;
+      });
+
+      qHTML += `
+        <div class="submit-bar">
+          <button class="btn-submit-all" onclick="submitTest()">NỘP BÀI VÀ XEM ĐIỂM 🚀</button>
+        </div>
+      `;
+
+      document.getElementById('exercise-container').innerHTML = qHTML;
+    }
+
+    function switchTab(idx) {
+      currentTab = idx;
+      document.querySelectorAll('.tab-btn').forEach((btn, tIdx) => {
+        btn.classList.toggle('active', tIdx === idx);
+      });
+      renderCurrentTab();
+    }
+
+    function toggleTranslation(pId) {
+      const transBox = document.getElementById(`trans-${pId}`);
+      transBox.style.display = (transBox.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function checkMCQ(qId, selectedIdx, correctIdx) {
+      const card = document.getElementById(`card-${qId}`);
+      const buttons = card.querySelectorAll('.option-btn');
+      
+      buttons.forEach((btn, idx) => {
+        btn.classList.remove('correct', 'wrong');
+        if (idx === correctIdx) {
+          btn.classList.add('correct');
+        }
+      });
+
+      if (selectedIdx === correctIdx) {
+        playAudio('correct');
+        triggerConfetti();
+        userAnswers[qId] = true;
+      } else {
+        buttons[selectedIdx].classList.add('wrong');
+        playAudio('wrong');
+        userAnswers[qId] = false;
+      }
+
+      document.getElementById(`exp-${qId}`).style.display = 'block';
+      updateProgressBar();
+    }
+
+    function locateEvidence(paragraphId) {
+      const paraElem = document.getElementById(`para-${paragraphId}`);
+      if (paraElem) {
+        paraElem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        paraElem.classList.add('highlight-target');
+        setTimeout(() => {
+          paraElem.classList.remove('highlight-target');
+        }, 2500);
+      }
+    }
+
+    function setupHighlightEngine() {
+      document.addEventListener('mouseup', function() {
+        const selection = window.getSelection();
+        if (!selection.rangeCount || selection.isCollapsed) return;
+        const range = selection.getRangeAt(0);
+        const container = range.commonAncestorContainer;
+        let elem = container.nodeType === 3 ? container.parentNode : container;
+        
+        if (elem.closest('.passage-text')) {
+          const mark = document.createElement('mark');
+          mark.className = 'pastel-highlight';
+          try {
+            range.surroundContents(mark);
+            selection.removeAllRanges();
+          } catch(e) {}
+        }
+      });
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('btn-timer-toggle');
+      if (!timerRunning) {
+        timerRunning = true;
+        btn.innerText = "TẠM DÙNG TÍNH GIỜ";
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          updateTimerDisplay();
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            alert("⏰ Đã hết giờ làm bài. Bạn vẫn có thể tiếp tục làm, nhưng nhớ là trong phòng thi thật, bạn chỉ nên làm một bài như thế này trong 20-25 phút thôi nha.");
+          }
+        }, 1000);
+      } else {
+        timerRunning = false;
+        clearInterval(timerInterval);
+        btn.innerText = "TIẾP TỤC TÍNH GIỜ";
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      document.getElementById('timer-display').innerText = 
+        `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function updateProgressBar() {
+      let totalQuestions = 0;
+      testData.forEach(p => totalQuestions += p.questions.length);
+      const answeredCount = Object.keys(userAnswers).length;
+      const percent = Math.round((answeredCount / totalQuestions) * 100);
+      
+      document.getElementById('progress-fill').style.width = `${percent}%`;
+      document.getElementById('progress-text').innerText = `Tiến độ: ${percent}%`;
+    }
+
+    function submitTest() {
+      let total = 0;
+      let correct = 0;
+      
+      testData.forEach(p => {
+        p.questions.forEach(q => {
+          total++;
+          if (userAnswers[q.id] === true) correct++;
+        });
+      });
+
+      document.getElementById('modal-score').innerText = `${correct} / ${total}`;
+      
+      let feedback = "";
+      const ratio = correct / total;
+      if (ratio === 1) feedback = "🌟 ĐỈNH CAO THIÊN TÀI! Bạn đã làm đúng tuyệt đối 100% tất cả các câu!";
+      else if (ratio >= 0.7) feedback = "🎉 LÀM TỐT LẮM! Kỹ năng đọc hiểu Tiếng Anh của bạn vô cùng tuyệt vời!";
+      else feedback = "💪 CỐ LÊN NHÉ! Đừng quên nhấn nút định vị dẫn chứng để xem lại câu chưa làm đúng nha!";
+
+      document.getElementById('modal-feedback').innerText = feedback;
+      document.getElementById('score-modal').style.display = 'flex';
+      triggerConfetti();
+    }
+
+    function closeModal() {
+      document.getElementById('score-modal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
